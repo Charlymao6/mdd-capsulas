@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FisicTech LMS | Cápsulas de Educación Física</title>
+    
+    <!-- Metadatos de SEO -->
+    <meta name="description" content="FisicTech - Cápsulas de Aprendizaje de Educación Física. Optimiza tu técnica corporal, evita lesiones y entrena de manera inteligente y autónoma. Basado en microaprendizaje.">
+    <meta name="author" content="Carlos Manuel Alpuche Ortiz">
+    <meta name="keywords" content="FisicTech, educación física, microaprendizaje, biomecánica, pilates, UJAT, DACYTI, acondicionamiento físico, entrenamiento autónomo">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="FisicTech LMS | Cápsulas de Educación Física">
+    <meta property="og:description" content="Optimiza tu técnica corporal, evita lesiones y entrena de manera inteligente y autónoma con minicápsulas interactivas.">
+    <meta property="og:image" content="1.png">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="FisicTech LMS | Cápsulas de Educación Física">
+    <meta name="twitter:description" content="Optimiza tu técnica corporal, evita lesiones y entrena de manera inteligente y autónoma con minicápsulas interactivas.">
+    <meta name="twitter:image" content="1.png">
+
+    <style>
+        :root {
+            --primary: #0284c7;
+            /* Azul deportivo brillante */
+            --primary-hover: #0369a1;
+            --primary-green: #10b981;
+            /* Verde fresco */
+            --primary-green-hover: #059669;
+            --bg: #f4fbf7;
+            /* Blanco con un matiz verde-menta muy limpio */
+            --surface: #ffffff;
+            --surface-hover: #e0f2fe;
+            /* Tonalidad azul muy suave al pasar el cursor */
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #cbd5e1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 25px -5px rgb(0 0 0 / 0.15);
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px 20px;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            border: none;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        /* Header */
+        .app-header {
+            text-align: center;
+            padding: 40px 20px 32px;
+        }
+
+        .app-header h1 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .app-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Gallery */
+        .grid-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            padding-bottom: 40px;
+        }
+
+        .exercise-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .card-thumbnail {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #e0f2fe, #dcfce7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .play-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .play-icon::after {
+            content: "▶";
+            margin-left: 4px;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .card-content {
+            padding: 16px;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .badge {
+            background: var(--surface-hover);
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            font-size: 0.75rem;
+        }
+
+        /* Capsule View */
+        .capsule-view {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .back-btn {
+            background: transparent;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 0;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+        }
+
+        .capsule-wrapper {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .video-container {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            position: relative;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .practice-zone {
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .exercise-title {
+            font-size: clamp(1.4rem, 3vw, 2rem);
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .exercise-meta {
+            color: var(--text-muted);
+            margin-bottom: 28px;
+        }
+
+        /* Buttons & Controls */
+        .btn-start {
+            background: var(--primary);
+            color: white;
+            padding: 18px 48px;
+            border-radius: var(--radius-md);
+            font-size: 1.15rem;
+            font-weight: 600;
+            box-shadow: 0 10px 15px -3px rgba(2, 132, 199, 0.3);
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .btn-start:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-start:active {
+            transform: translateY(0);
+        }
+
+        .practice-panel {
+            width: 100%;
+            max-width: 450px;
+            margin-top: 12px;
+            animation: fadeUp 0.3s ease-out;
+        }
+
+        .timer-box {
+            background: linear-gradient(135deg, #e0f2fe, #f0fdf4);
+            padding: 24px;
+            border-radius: var(--radius-md);
+            margin-bottom: 24px;
+            border: 2px solid #bbf7d0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timer-box::before {
+            content: "TIEMPO RESTANTE";
+            display: block;
+            text-align: center;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .timer-display {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .timer-display.warning {
+            color: var(--warning);
+            animation: pulse 1s infinite;
+        }
+
+        .timer-display.finished {
+            color: var(--success);
+        }
+
+        .counter-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 28px;
+            background: var(--surface);
+            padding: 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+
+        .counter-label {
+            text-align: center;
+            width: 100%;
+        }
+
+        .counter-label span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .counter-value {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .btn-counter {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-counter:hover {
+            background: var(--surface-hover);
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .btn-counter:active {
+            transform: scale(0.95);
+        }
+
+        .controls-row {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-control {
+            padding: 14px 24px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            min-width: 140px;
+        }
+
+        .btn-secondary {
+            background: var(--surface-hover);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .completion-msg {
+            background: #dcfce7;
+            color: #166534;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            margin-top: 20px;
+            font-weight: 600;
+            display: none;
+            text-align: center;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .practice-zone {
+                padding: 20px 16px;
+            }
+
+            .counter-box {
+                gap: 16px;
+            }
+
+            .btn-counter {
+                width: 48px;
+                height: 48px;
+                font-size: 1.5rem;
+            }
+
+            .controls-row {
+                flex-direction: column;
+            }
+
+            .btn-control {
+                width: 100%;
+            }
+        }
+
+        /* Navigation Arrows for Capsules */
+        .nav-arrow {
+            position: fixed;
+            top: 55%;
+            transform: translateY(-50%);
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 16px -6px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                background-color 0.2s,
+                color 0.2s,
+                box-shadow 0.2s;
+            color: var(--text-main);
+        }
+
+        .nav-arrow:hover:not(:disabled) {
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.15), 0 8px 16px -6px rgba(37, 99, 235, 0.1);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-arrow:active:not(:disabled) {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .nav-arrow-left {
+            left: 32px;
+        }
+
+        .nav-arrow-right {
+            right: 32px;
+        }
+
+        .nav-arrow-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @media (max-width: 1280px) {
+            .nav-arrow-left {
+                left: 16px;
+            }
+
+            .nav-arrow-right {
+                right: 16px;
+            }
+
+            .nav-arrow {
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-arrow {
+                position: fixed;
+                top: auto;
+                bottom: 24px;
+                transform: none;
+                width: 50px;
+                height: 50px;
+                background: var(--surface);
+                box-shadow: var(--shadow-lg);
+            }
+
+            .nav-arrow:hover:not(:disabled) {
+                transform: scale(1.05);
+            }
+
+            .nav-arrow:active:not(:disabled) {
+                transform: scale(0.95);
+            }
+
+            .nav-arrow-left {
+                left: 20px;
+                bottom: 24px;
+            }
+
+            .nav-arrow-right {
+                right: 20px;
+                bottom: 24px;
+            }
+        }
+
+        /* Presentation Section Styles */
+        .intro-presentation {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-md);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .intro-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 24px;
+        }
+
+        .intro-header h2 {
+            font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .intro-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .intro-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .intro-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary-green);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .intro-card-image {
+            width: 100%;
+            aspect-ratio: 16/10;
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+            background: #e2e8f0;
+        }
+
+        .intro-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .intro-card:hover .intro-card-image img {
+            transform: scale(1.05);
+        }
+
+        .image-placeholder {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, #f0fdf4, #e0f2fe);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            text-align: center;
+            position: relative;
+            color: var(--primary);
+        }
+
+        .placeholder-tag {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary-green-hover);
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 1px 4px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #bbf7d0;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .placeholder-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            font-weight: 600;
+            max-width: 90%;
+            line-height: 1.2;
+        }
+
+        .placeholder-icon {
+            width: 28px;
+            height: 28px;
+            color: var(--primary);
+        }
+
+        .intro-card-content {
+            padding: 14px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .intro-card-content h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .intro-card-content h3::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary-green);
+        }
+
+        .intro-card-content p {
+            font-size: 0.825rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="app-header">
+        <h1>FisicTech</h1>
+        <p>Cápsulas Educación Física</p>
+    </header>
+
+    <main class="container">
+        <!-- Vista Galería -->
+        <section id="gallery-view">
+            <!-- Sección de Presentación Breve y Concisa -->
+            <div id="intro-presentation" class="intro-presentation">
+                <div class="intro-header">
+                    <h2>Cápsulas de Aprendizaje</h2>
+                    <p>Optimiza tu técnica corporal, evita lesiones y entrena de manera inteligente y autónoma.</p>
+                </div>
+
+                <div class="intro-grid">
+                    <!-- ¿Qué son? -->
+                    <div class="intro-card">
+                        <div class="intro-card-image">
+                            <img src="1.png" alt="¿Qué son? - Comparación split-screen">
+                        </div>
+                        <div class="intro-card-content">
+                            <h3>¿Qué son?</h3>
+                            <p>Videos cortos (<2 min) en pantalla dividida que muestran y contrastan la postura física
+                                    correcta frente al error común.</p>
+                        </div>
+                    </div>
+
+                    <!-- ¿Para qué son? -->
+                    <div class="intro-card">
+                        <div class="intro-card-image">
+                            <img src="2.png" alt="¿Para qué son? - Alineación biomecánica">
+                        </div>
+                        <div class="intro-card-content">
+                            <h3>¿Para qué son?</h3>
+                            <p>Para detectar desviaciones técnicas sutiles y autocorregir tu postura, protegiendo tus
+                                articulaciones de lesiones.</p>
+                        </div>
+                    </div>
+
+                    <!-- ¿Cómo se usan? -->
+                    <div class="intro-card">
+                        <div class="intro-card-image">
+                            <img src="3.png" alt="¿Cómo se usan? - Entrenamiento asistido">
+                        </div>
+                        <div class="intro-card-content">
+                            <h3>¿Cómo se usan?</h3>
+                            <p>Míralas desde un dispositivo preferentemente desde uno de computo al entrenar, realiza tu
+                                práctica física y utiliza la rúbrica interactiva para autoevaluar tu ejecución.</p>
+                        </div>
+                    </div>
+
+                    <!-- ¿Con qué fin? -->
+                    <div class="intro-card">
+                        <div class="intro-card-image">
+                            <img src="4.png" alt="¿Con qué fin? - Autoevaluación y control">
+                        </div>
+                        <div class="intro-card-content">
+                            <h3>¿Con qué fin?</h3>
+                            <p>Desarrollar tu autodisciplina, conectar la teoría con tu esquema corporal y lograr un
+                                acondicionamiento físico reflexivo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2
+                style="margin-bottom: 20px; color: var(--text-main); font-weight: 700; font-size: 1.3rem; display: flex; align-items: center; gap: 8px;">
+                <span
+                    style="display: inline-block; width: 12px; height: 12px; background: var(--primary-green); border-radius: 3px;"></span>
+                Catálogo de Cápsulas
+            </h2>
+            <div id="exercises-grid" class="grid-gallery"></div>
+        </section>
+
+        <!-- Vista Cápsula (Modo Enfoque) -->
+        <section id="capsule-view" class="capsule-view hidden">
+            <button id="back-btn" class="back-btn">← Volver al catálogo</button>
+
+            <!-- Botones de Navegación Lateral -->
+            <button id="nav-prev-btn" class="nav-arrow nav-arrow-left" aria-label="Cápsula anterior">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+            <button id="nav-next-btn" class="nav-arrow nav-arrow-right" aria-label="Cápsula siguiente">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+
+            <div class="capsule-wrapper">
+                <div class="video-container">
+                    <video id="capsule-video" controls controlsList="nodownload"
+                        style="width:100%;height:100%;background:#000;display:block;">
+                        Tu navegador no soporta la reproducción de video.
+                    </video>
+                </div>
+                <div class="practice-zone">
+                    <h2 id="capsule-title" class="exercise-title"></h2>
+                    <p id="capsule-meta" class="exercise-meta"></p>
+                    <button id="btn-start" class="btn-start">Iniciar Práctica</button>
+                    <div id="practice-panel" class="practice-panel hidden">
+                        <div class="timer-box">
+                            <div id="timer-display" class="timer-display">00:00</div>
+                        </div>
+                        <div class="counter-box">
+                            <button id="btn-dec" class="btn-counter" aria-label="Disminuir repeticiones">−</button>
+                            <div class="counter-label">
+                                <span>Repeticiones</span>
+                                <div id="rep-count" class="counter-value">0</div>
+                            </div>
+                            <button id="btn-inc" class="btn-counter" aria-label="Aumentar repeticiones">+</button>
+                        </div>
+                        <div id="completion-msg" class="completion-msg">✅ ¡Tiempo finalizado! Registrado correctamente.
+                        </div>
+                        <div class="controls-row">
+                            <button id="btn-reset" class="btn-control btn-secondary">Reiniciar</button>
+                            <button id="btn-finish" class="btn-control btn-success">Finalizar Sesión</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // ================= BASE DE DATOS LOCAL =================
+        const exercisesDB = [
+            {
+                id: 1,
+                nombre: "The hundred (El cien)",
+                videoUrl: "Cap1.mp4",
+                tiempo: 300,
+                nivel: "Principiante"
+            },
+            {
+                id: 2,
+                nombre: "El roll up",
+                videoUrl: "Cap2.mp4",
+                tiempo: 300,
+                nivel: "Principiante"
+            },
+            {
+                id: 3,
+                nombre: "El teaser (La V)",
+                videoUrl: "Cap3.mp4",
+                tiempo: 300,
+                nivel: "Principiante"
+            }
+        ];
+
+        // ================= ESTADO DE LA APP =================
+        let state = {
+            currentExercise: null,
+            timerInterval: null,
+            timeLeft: 0,
+            reps: 0,
+            isActive: false
+        };
+
+        // ================= ELEMENTOS DOM =================
+        const views = {
+            gallery: document.getElementById('gallery-view'),
+            capsule: document.getElementById('capsule-view')
+        };
+        const grid = document.getElementById('exercises-grid');
+        const videoEl = document.getElementById('capsule-video');
+        const titleEl = document.getElementById('capsule-title');
+        const metaEl = document.getElementById('capsule-meta');
+        const btnStart = document.getElementById('btn-start');
+        const panel = document.getElementById('practice-panel');
+        const timerDisplay = document.getElementById('timer-display');
+        const repDisplay = document.getElementById('rep-count');
+        const completionMsg = document.getElementById('completion-msg');
+
+        // ================= FUNCIONES CORE =================
+
+        function formatTime(totalSeconds) {
+            const m = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+            const s = (totalSeconds % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function playAlertTone() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.3);
+                gain.gain.setValueAtTime(0.5, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.35);
+            } catch (e) {
+                console.log('Audio no soportado');
+            }
+        }
+
+        function renderGallery() {
+            grid.innerHTML = '';
+            exercisesDB.forEach(ex => {
+                const card = document.createElement('article');
+                card.className = 'exercise-card';
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.innerHTML = `
+          <div class="card-thumbnail">
+            <div class="play-icon"></div>
+          </div>
+          <div class="card-content">
+            <div class="card-title">${ex.nombre}</div>
+            <div class="card-meta">
+              <span class="badge">⏱ ${formatTime(ex.tiempo)}</span>
+              <span class="badge">📊 ${ex.nivel}</span>
+            </div>
+          </div>
+        `;
+                card.addEventListener('click', () => openCapsule(ex));
+                card.addEventListener('keydown', e => {
+                    if (e.key === 'Enter') openCapsule(ex);
+                });
+                grid.appendChild(card);
+            });
+        }
+
+        function openCapsule(exercise) {
+            state.currentExercise = exercise;
+            state.timeLeft = exercise.tiempo;
+            state.reps = 0;
+            state.isActive = false;
+            resetUIState();
+
+            views.gallery.classList.add('hidden');
+            views.capsule.classList.remove('hidden');
+
+            videoEl.src = exercise.videoUrl;
+            videoEl.load();
+            videoEl.play().catch(() => { });
+            titleEl.textContent = exercise.nombre;
+            metaEl.textContent = `Duración sugerida: ${formatTime(exercise.tiempo)} | Nivel: ${exercise.nivel}`;
+            updateTimerDisplay();
+            updateNavigationButtons();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateNavigationButtons() {
+            if (!state.currentExercise) return;
+            const currentIndex = exercisesDB.findIndex(ex => ex.id === state.currentExercise.id);
+
+            const prevBtn = document.getElementById('nav-prev-btn');
+            const nextBtn = document.getElementById('nav-next-btn');
+
+            if (currentIndex === 0) {
+                prevBtn.classList.add('nav-arrow-hidden');
+            } else {
+                prevBtn.classList.remove('nav-arrow-hidden');
+            }
+
+            if (currentIndex === exercisesDB.length - 1) {
+                nextBtn.classList.add('nav-arrow-hidden');
+            } else {
+                nextBtn.classList.remove('nav-arrow-hidden');
+            }
+        }
+
+        function navigateCapsule(direction) {
+            if (!state.currentExercise) return;
+            const currentIndex = exercisesDB.findIndex(ex => ex.id === state.currentExercise.id);
+            if (currentIndex === -1) return;
+
+            let nextIndex = currentIndex + direction;
+            if (nextIndex >= 0 && nextIndex < exercisesDB.length) {
+                resetPractice();
+                openCapsule(exercisesDB[nextIndex]);
+            }
+        }
+
+        function resetUIState() {
+            clearInterval(state.timerInterval);
+            btnStart.textContent = 'Iniciar Práctica';
+            btnStart.classList.remove('hidden');
+            panel.classList.add('hidden');
+            timerDisplay.classList.remove('warning', 'finished');
+            completionMsg.style.display = 'none';
+            repDisplay.textContent = '0';
+        }
+
+        function startPractice() {
+            if (!state.currentExercise) return;
+            btnStart.classList.add('hidden');
+            panel.classList.remove('hidden');
+            state.timeLeft = state.currentExercise.tiempo;
+            state.isActive = true;
+            updateTimerDisplay();
+
+            state.timerInterval = setInterval(() => {
+                state.timeLeft--;
+                updateTimerDisplay();
+
+                if (state.timeLeft <= 10) timerDisplay.classList.add('warning');
+                else timerDisplay.classList.remove('warning');
+
+                if (state.timeLeft <= 0) finishTimer();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            timerDisplay.textContent = formatTime(state.timeLeft);
+        }
+
+        function finishTimer() {
+            clearInterval(state.timerInterval);
+            state.isActive = false;
+            timerDisplay.classList.remove('warning');
+            timerDisplay.classList.add('finished');
+            playAlertTone();
+            completionMsg.style.display = 'block';
+            btnStart.textContent = 'Sesión Finalizada';
+            btnStart.classList.remove('hidden');
+        }
+
+        function resetPractice() {
+            clearInterval(state.timerInterval);
+            state.isActive = false;
+            state.timeLeft = state.currentExercise ? state.currentExercise.tiempo : 0;
+            state.reps = 0;
+            resetUIState();
+            if (state.currentExercise) btnStart.classList.remove('hidden');
+        }
+
+        // ================= EVENT LISTENERS =================
+        document.getElementById('back-btn').addEventListener('click', () => {
+            resetPractice();
+            videoEl.pause();
+            videoEl.src = ''; // Detener reproducción
+            views.capsule.classList.add('hidden');
+            views.gallery.classList.remove('hidden');
+        });
+
+        document.getElementById('nav-prev-btn').addEventListener('click', () => navigateCapsule(-1));
+        document.getElementById('nav-next-btn').addEventListener('click', () => navigateCapsule(1));
+
+        btnStart.addEventListener('click', startPractice);
+
+        document.getElementById('btn-inc').addEventListener('click', () => {
+            state.reps++;
+            repDisplay.textContent = state.reps;
+        });
+
+        document.getElementById('btn-dec').addEventListener('click', () => {
+            if (state.reps > 0) {
+                state.reps--;
+                repDisplay.textContent = state.reps;
+            }
+        });
+
+        document.getElementById('btn-reset').addEventListener('click', resetPractice);
+        document.getElementById('btn-finish').addEventListener('click', () => finishTimer());
+
+        // ================= INICIALIZACIÓN =================
+        renderGallery();
+    </script>
+</body>
+
+</html>

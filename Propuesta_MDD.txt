@@ -1,0 +1,95 @@
+# Propuesta de Material Didáctico Digital (MDD)
+## Avance Segundo Parcial
+
+**Universidad Juárez Autónoma de Tabasco**
+**División Académica de Ciencias y Tecnologías de la Información (DACYTI)**
+**Maestría en Tecnologías para el Aprendizaje y el Conocimiento**
+
+**Presenta:** Carlos Manuel Alpuche Ortiz
+**Asignatura:** Desarrollo de Materiales Digitales en la Sociedad del Conocimiento
+**Profesor:** Dr. Rafael Mena de la Rosa
+**Fecha:** Cunduacán, Tabasco, abril 29, 2026
+
+---
+
+## 1. Introducción y justificación
+
+### 1.1 Contexto educativo
+En la actualidad, la integración de la tecnología en la educación física es un pilar para el desarrollo de competencias autónomas. El microaprendizaje (micro-learning) se ha consolidado como un enfoque pedagógico altamente efectivo que consiste en presentar contenidos multimedia fragmentados en pequeñas unidades fáciles de asimilar, lo que mejora el compromiso del estudiante y es ideal para el aprendizaje móvil. Paralelamente, el aprendizaje en la actividad física demanda procesos reflexivos. La teoría del aprendizaje experiencial de Kolb destaca que la educación física efectiva es un proceso cíclico que requiere experiencia concreta, observación reflexiva, conceptualización y práctica activa. Ante esta situación, se propone el desarrollo de un Material Didáctico Digital (MDD) basado en minicápsulas para optimizar instrucciones de enseñanza de la educación física con o sin profesor.
+
+### 1.2 Problema educativo que se pretende atender
+En los entornos de acondicionamiento físico dirigidos a jóvenes y universitarios, se observa que la enseñanza presencial generalizada provoca la mecanización de errores técnicos sutiles. La biomecánica, como estudio de las fuerzas y el movimiento, es fundamental para mejorar la eficiencia y reducir el riesgo de lesiones. Sin embargo, sin una retroalimentación, las desviaciones biomecánicas persisten, aumentando el riesgo de desgaste articular. Las dificultades de los estudiantes radican en la desconexión entre la práctica repetitiva y la comprensión real del movimiento, así como en la sobrecarga de información de los videos tutoriales tradicionales.
+
+### 1.3 Justificación del material didáctico digital
+El desarrollo de este MDD, compuesto por minicápsulas de las posturas correctas para la autocorrección técnica alojadas en una plataforma web, busca responder a las carencias de retroalimentación en el entrenamiento autónomo. La incorporación de este recurso permitirá:
+* Integrar contenidos multimedia concisos (menos de 2 minutos) que aíslen un movimiento y diseccionen sus fallas posturales mediante contraste visual.
+* Reactivar la autorreflexión biomecánica del estudiante, vinculando la teoría con su propio esquema corporal.
+* Fomentar el aprendizaje autónomo, permitiendo que el joven universitario acceda al material desde su smartphone en el lugar y momento exacto de su entrenamiento.
+
+---
+
+## 2. Objetivos del material didáctico digital
+
+### 2.1 Objetivo general
+Desarrollar un material didáctico digital estático-consultivo, basado en microaprendizaje, que facilite la corrección biomecánica autónoma en ejercicios de acondicionamiento físico para estudiantes universitarios y jóvenes de 16 a 28 años.
+
+### 2.2 Objetivos específicos
+* Diseñar y producir el contenido multimedia (mini cápsulas de microaprendizaje), empleando marcadores visuales y formato de pantalla dividida para evidenciar los errores posturales comunes y contrastarlos con la ejecución técnica adecuada.
+* Evaluar la usabilidad técnica y la pertinencia pedagógica del material didáctico digital en su conjunto, mediante la aplicación de instrumentos de validación (pautas de observación y cuestionarios) en un entorno de entrenamiento real.
+
+---
+
+## 3. Diseño pedagógico
+
+### 3.1 Público destinatario
+Estudiantes universitarios y jóvenes entre 16 y 28 años que realizan actividades de acondicionamiento físico de manera autónoma o semi-guiada.
+
+### 3.2 Enfoque pedagógico
+El material se fundamenta en el microaprendizaje y en la Teoría del Aprendizaje Experiencial de Kolb. Se fomenta que el estudiante pase de consumidor pasivo a evaluador activo de su propio esquema motriz para su desarrollo del proceso de ejecución.
+
+### 3.3 Organización de contenidos
+* Módulo 1: The hundred (ej. calentamiento).
+* Módulo 2: El roll up (ej. Estiramiento al frente).
+* Módulo 3: El teaser (La V): Estabilidad del Core y postura fundamental.
+
+### 3.4 Estrategia de evaluación del aprendizaje
+La evaluación se basará en un modelo formativo de autoevaluación continua. Al finalizar cada mini cápsula, el estudiante dispondrá de un tipo de check list de autoevaluación, donde deberá verificar puntos clave de su propia ejecución física tras haberse grabado con su dispositivo u observado a sí mismo.
+
+---
+
+## 4. Diseño del material didáctico digital
+
+### 4.1 Descripción del recurso
+Colección de video cápsulas interactivas (micro-learning) integradas en una plataforma educativa web responsiva, utilizando formato de pantalla dividida (split-screen) y recursos gráficos simbólicos (flechas, ángulos).
+
+### 4.2 Estructura del material
+* Biblioteca de cápsulas (menú categorizado).
+* Reproductor interactivo.
+* Panel de autoevaluación (rúbrica).
+
+### 4.3 Guion o diagrama de navegación
+1. Pantalla inicial (0:00-0:08): Título y enganche.
+2. Contraste visual (0:08-0:30): Split-screen con técnica correcta.
+3. Solución Biomecánica (0:30-0:45): Freeze frame (pausa) en poses correctas.
+4. Autoevaluación (0:45-1:00): Llamada a la acción (grabar/observar serie).
+
+---
+
+## 5. Implementación y evaluación
+
+### 5.1 Estrategia de uso
+Modelo blended (combinado) y autónomo, donde el alumno utiliza su dispositivo móvil en el gimnasio como herramienta de consulta inmediata antes, durante o después de su ejecución.
+
+### 5.2 Estrategia de validación
+* Pauta de observación de campo: Evaluar la usabilidad en contexto real.
+* Cuestionario de validación: Medir claridad, asimilación cognitiva y satisfacción.
+
+---
+
+## 6. Referencias
+* Chen, J., Liao, Y., Pan, X., & Dave, M. (2026). AI-Based wearable biomechanical feedback system for optimising NASM-OPT training in hybrid cheerleading education. European Journal of Sport Science.
+* Edullab, Crie y Stellae. (2019). Guía para la producción y uso de materiales didácticos digitales.
+* Jittivadhna, P., & Pondee, P. (2025). A Micro-Learning Approach with Artificial Intelligence for Improving Skills in Designing the Movement of In-Game Characters. International Journal of Information and Education Technology.
+* Muscolino, J. E., & Cipriani, S. (2004). Pilates and the "powerhouse"—I. Journal of Bodywork and Movement Therapies.
+* Olubayode, O. (2025). Real-Time Biomechanical Feedback for Injury Prevention in Baseball Pitching.
+* Wang, Y., Cropley, B., & Kolb, D. (2025). Modes of self-reflection in physical education instruction. Frontiers in Education.
